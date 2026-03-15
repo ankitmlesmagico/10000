@@ -27,7 +27,10 @@ interface TrackerState {
   logs: Log[];
   milestones: Milestone[];
   streaks: Streaks;
+  categories: string[];
 }
+
+export const INITIAL_CATEGORIES = ['Hacking', 'Labs', 'Articles'];
 
 const initialState: TrackerState = {
   totalSeconds: 0,
@@ -49,6 +52,7 @@ const initialState: TrackerState = {
     longestStreak: 0,
     lastLogDate: null,
   },
+  categories: INITIAL_CATEGORIES,
 };
 
 const calculateStreaks = (logs: Log[], lastLogDate: string | null) => {
@@ -115,11 +119,12 @@ const trackerSlice = createSlice({
         ...action.payload,
         id: Date.now().toString(),
       };
+      if (!state.logs) state.logs = [];
       state.logs.push(newLog);
-      state.totalSeconds += action.payload.durationInSeconds;
+      state.totalSeconds = (state.totalSeconds || 0) + action.payload.durationInSeconds;
       
       const totalHours = state.totalSeconds / 3600;
-      state.milestones = state.milestones.map(m => ({
+      state.milestones = (state.milestones || initialState.milestones).map(m => ({
         ...m,
         achieved: totalHours >= m.hours,
       }));
@@ -127,11 +132,12 @@ const trackerSlice = createSlice({
       state.streaks = calculateStreaks(state.logs, state.streaks.lastLogDate);
     },
     deleteLog: (state, action: PayloadAction<string>) => {
+      if (!state.logs) state.logs = [];
       const log = state.logs.find(l => l.id === action.payload);
       if (log) {
-        state.totalSeconds -= log.durationInSeconds;
+        state.totalSeconds = Math.max(0, (state.totalSeconds || 0) - log.durationInSeconds);
         state.logs = state.logs.filter(l => l.id !== action.payload);
-        state.streaks = calculateStreaks(state.logs, state.streaks.lastLogDate);
+        state.streaks = calculateStreaks(state.logs, (state.streaks && state.streaks.lastLogDate) || null);
       }
     },
     addMilestone: (state, action: PayloadAction<Omit<Milestone, 'id' | 'achieved'>>) => {
@@ -140,11 +146,31 @@ const trackerSlice = createSlice({
         id: Date.now().toString(),
         achieved: state.totalSeconds / 3600 >= action.payload.hours,
       };
+      if (!state.milestones) state.milestones = [...initialState.milestones];
       state.milestones.push(newMilestone);
       state.milestones.sort((a, b) => a.hours - b.hours);
+    },
+    addCategory: (state, action: PayloadAction<string>) => {
+      if (!state.categories) state.categories = [...initialState.categories];
+      if (!state.categories.includes(action.payload)) {
+        state.categories.push(action.payload);
+      }
+    },
+    removeCategory: (state, action: PayloadAction<string>) => {
+      if (!state.categories) state.categories = [...initialState.categories];
+      if (state.categories.length > 1) {
+        state.categories = state.categories.filter(c => c !== action.payload);
+      }
+    },
+    importState: (state, action: PayloadAction<TrackerState>) => {
+      state.totalSeconds = action.payload.totalSeconds || 0;
+      state.logs = action.payload.logs || [];
+      state.milestones = action.payload.milestones || [...initialState.milestones];
+      state.streaks = action.payload.streaks || { currentStreak: 0, longestStreak: 0, lastLogDate: null };
+      state.categories = action.payload.categories || [...INITIAL_CATEGORIES];
     },
   },
 });
 
-export const { addLog, deleteLog, addMilestone } = trackerSlice.actions;
+export const { addLog, deleteLog, addMilestone, addCategory, removeCategory, importState } = trackerSlice.actions;
 export default trackerSlice.reducer;

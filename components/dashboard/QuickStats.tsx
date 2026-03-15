@@ -4,7 +4,7 @@ import { Clock, TrendingUp, Calendar } from 'lucide-react';
 import { useAppSelector } from '@/lib/store/hooks';
 
 export default function QuickStats() {
-  const logs = useAppSelector((state) => state.tracker.logs);
+  const logs = useAppSelector((state) => state.tracker.logs) || [];
   
   const now = new Date();
   const today = now.toISOString().split('T')[0];

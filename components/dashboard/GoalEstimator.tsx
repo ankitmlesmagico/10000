@@ -4,8 +4,8 @@ import { Calendar, TrendingUp, Target } from 'lucide-react';
 import { useAppSelector } from '@/lib/store/hooks';
 
 export default function GoalEstimator() {
-  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds);
-  const logs = useAppSelector((state) => state.tracker.logs);
+  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds) || 0;
+  const logs = useAppSelector((state) => state.tracker.logs) || [];
   
   const totalHours = totalSeconds / 3600;
   const targetHours = 10000;

@@ -4,7 +4,7 @@ import { Target } from 'lucide-react';
 import { useAppSelector } from '@/lib/store/hooks';
 
 export default function BurnDownWidget() {
-  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds);
+  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds) || 0;
   const totalHours = totalSeconds / 3600;
   const targetHours = 10000;
   const remainingHours = targetHours - totalHours;

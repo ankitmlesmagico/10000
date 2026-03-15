@@ -1,16 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Play, Pause, Square, Clock, Plus } from 'lucide-react';
+import { Play, Pause, Square, Clock } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/lib/store/hooks';
 import { startTimer, pauseTimer, stopTimer, updateActiveSeconds, setCategory, setDescription } from '@/lib/store/timerSlice';
-import { addLog } from '@/lib/store/trackerSlice';
-
-const categories = ['Coding', 'Reading', 'Practice', 'Other'];
+import { addLog, INITIAL_CATEGORIES } from '@/lib/store/trackerSlice';
 
 export default function TimerWidget() {
   const dispatch = useAppDispatch();
   const { isRunning, activeSessionSeconds, startTime, category, description } = useAppSelector((state) => state.timer);
+  const categories = useAppSelector((state) => state.tracker.categories) || INITIAL_CATEGORIES;
   const [showManualEntry, setShowManualEntry] = useState(false);
   const [manualHours, setManualHours] = useState('');
   const [manualMinutes, setManualMinutes] = useState('');
@@ -82,10 +81,13 @@ export default function TimerWidget() {
         </div>
         <button
           onClick={() => setShowManualEntry(!showManualEntry)}
-          className="text-gray-400 hover:text-white transition-colors"
-          title="Manual time entry"
+          className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+            showManualEntry
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+          }`}
         >
-          <Plus size={20} />
+          {showManualEntry ? 'Cancel Manual Entry' : 'Add Manual Entry'}
         </button>
       </div>
 

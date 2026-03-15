@@ -4,9 +4,10 @@ import { Flame, Trophy } from 'lucide-react';
 import { useAppSelector } from '@/lib/store/hooks';
 
 export default function Header() {
-  const { currentStreak } = useAppSelector((state) => state.tracker.streaks);
-  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds);
-  const milestones = useAppSelector((state) => state.tracker.milestones);
+  const streaks = useAppSelector((state) => state.tracker.streaks) || { currentStreak: 0 };
+  const { currentStreak } = streaks;
+  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds) || 0;
+  const milestones = useAppSelector((state) => state.tracker.milestones) || [];
   
   const totalHours = totalSeconds / 3600;
   const achievedMilestones = milestones

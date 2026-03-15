@@ -42,7 +42,7 @@ export default function WeeklyChart() {
             contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #374151', borderRadius: '8px' }}
             labelStyle={{ color: '#F3F4F6' }}
           />
-          <Bar dataKey="hours" fill="#3B82F6" radius={[8, 8, 0, 0]} />
+          <Bar dataKey="hours" fill="#3B82F6" stroke="#3B82F6" radius={[8, 8, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

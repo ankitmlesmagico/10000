@@ -4,7 +4,7 @@ import { Calendar } from 'lucide-react';
 import { useAppSelector } from '@/lib/store/hooks';
 
 export default function ActivityHeatmap() {
-  const logs = useAppSelector((state) => state.tracker.logs);
+  const logs = useAppSelector((state) => state.tracker.logs) || [];
   
   const getLast30Days = () => {
     const days = [];

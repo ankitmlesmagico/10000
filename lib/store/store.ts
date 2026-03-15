@@ -1,5 +1,6 @@
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
+import autoMergeLevel2 from 'redux-persist/lib/stateReconciler/autoMergeLevel2';
 import storage from 'redux-persist/lib/storage';
 import trackerReducer from './trackerSlice';
 import timerReducer from './timerSlice';
@@ -8,6 +9,7 @@ const persistConfig = {
   key: 'root',
   storage,
   whitelist: ['tracker'],
+  stateReconciler: autoMergeLevel2,
 };
 
 const rootReducer = combineReducers({
@@ -29,5 +31,5 @@ export const store = configureStore({
 
 export const persistor = persistStore(store);
 
-export type RootState = ReturnType<typeof store.getState>;
+export type RootState = ReturnType<typeof rootReducer>;
 export type AppDispatch = typeof store.dispatch;

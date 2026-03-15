@@ -14,7 +14,7 @@ const initialState: TimerState = {
   activeSessionSeconds: 0,
   startTime: null,
   pausedSeconds: 0,
-  category: 'Coding',
+  category: 'Hacking',
   description: '',
 };
 

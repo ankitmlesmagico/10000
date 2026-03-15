@@ -4,8 +4,8 @@ import { Trophy, CheckCircle2, Circle } from 'lucide-react';
 import { useAppSelector } from '@/lib/store/hooks';
 
 export default function MilestonePath() {
-  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds);
-  const milestones = useAppSelector((state) => state.tracker.milestones);
+  const totalSeconds = useAppSelector((state) => state.tracker.totalSeconds) || 0;
+  const milestones = useAppSelector((state) => state.tracker.milestones) || [];
   
   const totalHours = totalSeconds / 3600;
   const defaultMilestones = milestones.filter(m => !m.isCustom).sort((a, b) => a.hours - b.hours);
