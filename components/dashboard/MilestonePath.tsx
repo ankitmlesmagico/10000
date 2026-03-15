@@ -30,7 +30,7 @@ export default function MilestonePath() {
             return (
               <div key={milestone.id} className="relative flex items-start gap-4">
                 {/* Icon */}
-                <div className={`relative z-10 flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all ${
+                <div className={`relative z-10 shrink-0 w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all ${
                   isAchieved 
                     ? 'bg-green-600 border-green-500' 
                     : isCurrent 
@@ -59,7 +59,7 @@ export default function MilestonePath() {
                     <div className="mt-2">
                       <div className="w-full bg-gray-800 rounded-full h-2 overflow-hidden mb-1">
                         <div
-                          className="bg-gradient-to-r from-blue-500 to-purple-500 h-full rounded-full transition-all duration-500"
+                          className="bg-linear-to-r from-blue-500 to-purple-500 h-full rounded-full transition-all duration-500"
                           style={{ width: `${progress}%` }}
                         />
                       </div>

@@ -54,7 +54,7 @@ export default function GoalEstimator() {
 
       {/* Current Pace */}
       {currentPaceEstimate ? (
-        <div className="bg-gradient-to-r from-purple-900/30 to-blue-900/30 border border-purple-800/50 rounded-lg p-4 mb-4">
+        <div className="bg-linear-to-r from-purple-900/30 to-blue-900/30 border border-purple-800/50 rounded-lg p-4 mb-4">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp className="text-purple-400" size={20} />
             <h4 className="font-semibold text-white">At Your Current Pace</h4>

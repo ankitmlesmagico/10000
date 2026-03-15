@@ -11,7 +11,7 @@ export default function BurnDownWidget() {
   const percentComplete = (totalHours / targetHours) * 100;
 
   return (
-    <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl p-8 text-white">
+    <div className="bg-linear-to-br from-blue-600 to-purple-600 rounded-xl p-8 text-white">
       <div className="flex items-center gap-3 mb-6">
         <Target size={32} />
         <h2 className="text-2xl font-bold">Journey to Mastery</h2>
